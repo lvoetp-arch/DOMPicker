@@ -1,0 +1,17 @@
+{
+  "name": "Web2Figma Pro — S3A",
+  "id": "0000000000000000000",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "*"
+    ],
+    "reasoning": "Imported pages reference images hosted on arbitrary third-party domains (the original website's own servers and CDNs). The plugin downloads those images once, only when the user presses Import, to place them as image fills. No user data is sent anywhere."
+  }
+}

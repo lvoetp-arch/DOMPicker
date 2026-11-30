@@ -1,0 +1,1 @@
+PASS S2 signature, link/device isolation, variant geometry, property mock; actual candidates: {"groups":40,"members":156,"categories":{"02 / Cards":6,"01 / Buttons":22,"05 / Links":110,"03 / Navigation":12,"04 / Form Controls":6}}

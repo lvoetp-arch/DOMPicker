@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Web2Figma Pro</title>
+<style>
+  /* themeColors: true 時，Figma 會注入 --figma-color-* 變數，自動跟隨亮色／深色。 */
+  :root {
+    color-scheme: light dark;
+    --bg: var(--figma-color-bg, #ffffff);
+    --bg2: var(--figma-color-bg-secondary, #f5f5f5);
+    --bg-hover: var(--figma-color-bg-hover, #f0f0f0);
+    --text: var(--figma-color-text, #1e1e1e);
+    --text2: var(--figma-color-text-secondary, #6b6b6b);
+    --border: var(--figma-color-border, #e2e2e2);
+    --brand: var(--figma-color-bg-brand, #0d99ff);
+    --brand-hover: var(--figma-color-bg-brand-hover, #0c8ce9);
+    --on-brand: var(--figma-color-text-onbrand, #ffffff);
+    --danger: var(--figma-color-text-danger, #d3302f);
+    --success: var(--figma-color-text-success, #14893d);
+    --font: Inter, system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex; flex-direction: column;
+    background: var(--bg); color: var(--text);
+    font: 12px/1.5 var(--font);
+  }
+  main { flex: 1; overflow-y: auto; padding: 16px 16px 8px; }
+  footer { padding: 12px 16px 16px; border-top: 1px solid var(--border); background: var(--bg); }
+
+  h1 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+  .lead { margin: 0 0 14px; color: var(--text2); }
+
+  .tabs { display: flex; padding: 2px; margin-bottom: 12px; background: var(--bg2); border-radius: 6px; }
+  .tab {
+    flex: 1; height: 26px; border: 0; border-radius: 4px; background: transparent;
+    color: var(--text2); font: inherit; font-weight: 500; cursor: pointer;
+  }
+  .tab[aria-selected="true"] { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
+  .panel[hidden] { display: none; }
+
+  .drop {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    min-height: 132px; padding: 16px; text-align: center; cursor: pointer;
+    border: 1.5px dashed var(--border); border-radius: 8px; background: var(--bg2);
+    transition: border-color .12s, background-color .12s;
+  }
+  .drop:hover, .drop.over { border-color: var(--brand); background: var(--bg-hover); }
+  .drop strong { font-size: 12px; font-weight: 600; }
+  .drop span { color: var(--text2); }
+  .drop svg { width: 24px; height: 24px; margin-bottom: 2px; fill: none; stroke: var(--text2); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  textarea {
+    width: 100%; height: 150px; resize: vertical; padding: 8px 10px;
+    border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text);
+    font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  textarea:focus-visible, .drop:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+  .info { min-height: 18px; margin: 8px 0 0; font-size: 11px; color: var(--text2); }
+  .info.ok { color: var(--success); }
+  .info.err { color: var(--danger); }
+
+  .section-title { margin: 16px 0 4px; font-size: 11px; font-weight: 600; color: var(--text2); }
+  .opt { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; cursor: pointer; }
+  .opt input { margin: 2px 0 0; accent-color: var(--brand); }
+  .opt b { display: block; font-weight: 500; }
+  .opt small { display: block; color: var(--text2); font-size: 11px; }
+
+  .progress { display: none; margin-top: 14px; }
+  .progress.show { display: block; }
+  .track { height: 4px; border-radius: 2px; background: var(--bg2); overflow: hidden; }
+  .fill { height: 100%; width: 0; background: var(--brand); transition: width .15s; }
+  #progressText { margin: 6px 0 0; color: var(--text2); font-size: 11px; }
+
+  .result { display: none; margin-top: 14px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg2); }
+  .result.show { display: block; }
+  .result h2 { margin: 0 0 8px; font-size: 12px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .grid b { display: block; font-size: 18px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .grid span { color: var(--text2); font-size: 11px; }
+  .result ul { margin: 10px 0 0; padding-left: 16px; color: var(--text2); font-size: 11px; }
+  details { margin-top: 8px; font-size: 11px; color: var(--text2); }
+  details summary { cursor: pointer; }
+  details ul { max-height: 110px; overflow-y: auto; word-break: break-all; }
+
+  .btn {
+    width: 100%; height: 32px; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .btn.primary { border: 0; background: var(--brand); color: var(--on-brand); }
+  .btn.primary:hover:not(:disabled) { background: var(--brand-hover); }
+  .btn.ghost { margin-top: 6px; border: 1px solid var(--border); background: transparent; color: var(--text); }
+  .btn.ghost:hover { background: var(--bg-hover); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  [data-view="flow"] .import-only { display: none !important; }
+  .flow-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .flow-head p { margin: 0; color: var(--text2); font-size: 11px; }
+  .flow-head .btn { width: auto; height: 26px; padding: 0 10px; margin: 0; }
+  .fgroup { margin: 12px 0 4px; font-size: 11px; font-weight: 600; color: var(--text2); }
+  .frow { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid var(--border); }
+  .flabel { flex: 1; min-width: 0; text-align: left; border: 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0; }
+  .flabel small { color: var(--text2); }
+  .frow select { width: 150px; height: 26px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; }
+  .fempty { padding: 16px 0; color: var(--text2); font-size: 11px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Web2Figma Pro</h1>
+  <p class="lead">匯入由 Chrome 擴充功能擷取的網頁設計資料。</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabFile" aria-selected="true" aria-controls="panelFile">上傳檔案</button>
+    <button class="tab" role="tab" id="tabPaste" aria-selected="false" aria-controls="panelPaste">貼上 JSON</button>
+    <button class="tab" role="tab" id="tabFlow" aria-selected="false" aria-controls="panelFlow">連線</button>
+  </div>
+
+  <section id="panelFile" class="panel" role="tabpanel" aria-labelledby="tabFile">
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="拖曳或點擊上傳 JSON 檔案">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <strong>拖曳 .json 檔到這裡</strong>
+      <span>或點擊選擇檔案</span>
+    </div>
+    <input id="file" type="file" accept=".json,application/json,text/plain" hidden>
+  </section>
+
+  <section id="panelPaste" class="panel" role="tabpanel" aria-labelledby="tabPaste" hidden>
+    <textarea id="paste" spellcheck="false" placeholder='貼上擴充功能複製的 JSON，例如 {"meta": …, "variables": …, "tree": …}' aria-label="JSON 文字"></textarea>
+  </section>
+
+  <section id="panelFlow" class="panel" role="tabpanel" aria-labelledby="tabFlow" hidden>
+    <div class="flow-head">
+      <p>替沒有網址的按鈕與卡片指定要跳到哪個畫面。同一種卡片（Component）只需設定一次，所有實例都會繼承。</p>
+      <button id="btnScan" class="btn ghost" type="button">重新掃描</button>
+    </div>
+    <div id="flowList"><p class="fempty">匯入後，按「重新掃描」列出可點擊的元素。</p></div>
+  </section>
+
+  <p id="info" class="info import-only" aria-live="polite"></p>
+
+  <div class="section-title import-only">匯入選項</div>
+  <label class="opt import-only">
+    <input id="optVars" type="checkbox" checked>
+    <span><b>自動建立 Local Variables</b><small>v1.4 S1：全站推導色彩、圓角、間距與文字樣式；每次匯入獨立集合</small></span>
+  </label>
+  <label class="opt import-only">
+    <input id="optComp" type="checkbox" checked>
+    <span><b>重複結構轉成 Components</b><small>S2.1：設計語意分類、跨尺寸按鈕、共用文字屬性</small></span>
+  </label>
+  <label class="opt import-only">
+    <input id="optHover" type="checkbox" checked>
+    <span><b>還原 Hover 效果</b><small>建立分開排列的 Default／Hover 變體，加上 While hovering 與 Smart Animate</small></span>
+  </label>
+  <label class="opt import-only">
+    <input id="optAL" type="checkbox" checked>
+    <span><b>自動轉換 Flexbox 為 Auto Layout</b><small>關閉後所有圖層改用絕對座標</small></span>
+  </label>
+
+  <div id="progress" class="progress import-only" aria-live="polite">
+    <div class="track"><div id="fill" class="fill"></div></div>
+    <p id="progressText">準備中…</p>
+  </div>
+
+  <div id="result" class="result import-only" aria-live="polite">
+    <h2 id="resultTitle">匯入完成</h2>
+    <div class="grid">
+      <div><b id="rVars">0</b><span>個變數</span></div>
+      <div><b id="rLayers">0</b><span>個圖層</span></div>
+      <div><b id="rImages">0</b><span>張圖片</span></div>
+    </div>
+    <ul id="rNotes"></ul>
+    <details id="rWarnWrap" hidden><summary id="rWarnSummary"></summary><ul id="rWarn"></ul></details>
+  </div>
+</main>
+
+<footer class="import-only">
+  <button id="btnImport" class="btn primary" disabled>匯入到畫布</button>
+  <button id="btnCancel" class="btn ghost" hidden>取消匯入</button>
+  <button id="btnReset" class="btn ghost" hidden>清除並匯入另一份</button>
+</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const send = (m) => parent.postMessage({ pluginMessage: m }, '*');
+  const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+
+  let data = null;
+  let importing = false;
+
+  /* ---------- tabs ---------- */
+  function setTab(which) {
+    $('tabFile').setAttribute('aria-selected', String(which === 'file'));
+    $('tabPaste').setAttribute('aria-selected', String(which === 'paste'));
+    $('tabFlow').setAttribute('aria-selected', String(which === 'flow'));
+    $('panelFile').hidden = which !== 'file';
+    $('panelPaste').hidden = which !== 'paste';
+    $('panelFlow').hidden = which !== 'flow';
+    document.body.dataset.view = which === 'flow' ? 'flow' : 'import';
+    if (which === 'flow') send({ type: 'scanFlow' });
+  }
+  $('tabFile').onclick = () => setTab('file');
+  $('tabPaste').onclick = () => setTab('paste');
+  $('tabFlow').onclick = () => setTab('flow');
+  $('btnScan').onclick = () => send({ type: 'scanFlow' });
+
+  /* ---------- parse / validate ---------- */
+  function setInfo(text, kind) {
+    $('info').textContent = text;
+    $('info').className = 'info' + (kind ? ' ' + kind : '');
+  }
+
+  function accept(text, label) {
+    data = null;
+    $('btnImport').disabled = true;
+    if (!text || !text.trim()) { setInfo(''); return; }
+    let obj;
+    try { obj = JSON.parse(text); } catch (e) { setInfo('JSON 格式錯誤：' + e.message, 'err'); return; }
+    if (!obj || typeof obj !== 'object' || (!obj.tree && !obj.breakpoints && !obj.pages)) {
+      setInfo('找不到 tree 欄位，這不像是 Web2Figma Pro 匯出的檔案。', 'err');
+      return;
+    }
+    data = obj;
+    const m = obj.meta || {};
+    const s = m.stats || {};
+    const bp = Array.isArray(obj.breakpoints) ? obj.breakpoints.length : 0;
+    const pg = Array.isArray(obj.pages) ? obj.pages.length : 0;
+    let host = '';
+    try { host = new URL(m.url).hostname; } catch (e) { /* ignore */ }
+    const vars = s.variables && s.variables.total != null ? s.variables.total : Object.keys(obj.variables || {}).length;
+    const parts = [label, host, pg ? pg + ' 頁' : '', bp ? bp + ' 種尺寸' : '', s.layers ? fmt(s.layers) + ' 個圖層' : '', fmt(vars) + ' 個來源變數（匯入時另推導）'].filter(Boolean);
+    setInfo('已讀取：' + parts.join(' · '), 'ok');
+    $('btnImport').disabled = false;
+  }
+
+  /* ---------- file / drop ---------- */
+  const drop = $('drop');
+  async function readFile(f) {
+    if (!f) return;
+    setInfo('讀取 ' + f.name + '…');
+    try { accept(await f.text(), f.name); } catch (e) { setInfo('讀取失敗：' + e.message, 'err'); }
+  }
+  drop.onclick = () => $('file').click();
+  drop.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } };
+  $('file').onchange = (e) => { readFile(e.target.files[0]); e.target.value = ''; };
+  ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', (e) => readFile(e.dataTransfer && e.dataTransfer.files[0]));
+  // 拖到視窗其他位置時不要讓 Figma 開啟檔案
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => e.preventDefault());
+
+  /* ---------- paste ---------- */
+  let timer = null;
+  $('paste').addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => accept($('paste').value, '貼上的內容'), 250);
+  });
+
+  /* ---------- options ---------- */
+  const options = () => ({ variables: $('optVars').checked, autoLayout: $('optAL').checked, components: $('optComp').checked, hover: $('optHover').checked });
+  ['optVars', 'optAL', 'optComp', 'optHover'].forEach((id) => $(id).addEventListener('change', () => send({ type: 'saveOptions', options: options() })));
+
+  /* ---------- import ---------- */
+  function setImporting(b) {
+    importing = b;
+    $('btnImport').hidden = b || $('result').classList.contains('show');
+    $('btnCancel').hidden = !b;
+    $('progress').classList.toggle('show', b);
+    ['optVars', 'optAL', 'optComp', 'optHover'].forEach((id) => { $(id).disabled = b; });
+  }
+
+  $('btnImport').onclick = () => {
+    if (!data || importing) return;
+    $('result').classList.remove('show');
+    $('fill').style.width = '0%';
+    $('progressText').textContent = '準備中…';
+    setImporting(true);
+    send({ type: 'import', data, options: options() });
+  };
+  $('btnCancel').onclick = () => { $('progressText').textContent = '正在取消…'; send({ type: 'cancel' }); };
+  $('btnReset').onclick = () => {
+    data = null;
+    $('paste').value = '';
+    $('result').classList.remove('show');
+    $('btnReset').hidden = true;
+    $('btnImport').hidden = false;
+    $('btnImport').disabled = true;
+    setInfo('');
+  };
+
+  function li(parent, text) {
+    const el = document.createElement('li');
+    el.textContent = text;
+    parent.appendChild(el);
+  }
+
+  function showResult(msg) {
+    const s = msg.stats;
+    $('resultTitle').textContent = msg.cancelled ? '已取消（保留已建立的部分）' : '匯入完成';
+    $('rVars').textContent = fmt(s.variablesCreated + s.variablesUpdated);
+    $('rLayers').textContent = fmt(s.layers);
+    $('rImages').textContent = fmt(s.imagesOk);
+
+    const notes = $('rNotes');
+    notes.textContent = '';
+    li(notes, '共建立 ' + fmt(s.variablesCreated) + ' 個變數' + (s.variablesUpdated ? '，更新 ' + fmt(s.variablesUpdated) + ' 個既有變數' : '') + '、' + fmt(s.layers) + ' 個圖層（文字 ' + fmt(s.texts) + '、SVG ' + fmt(s.svgs) + '）');
+    li(notes, '推導色彩 ' + fmt(s.inferredColors || 0) + '、數值 ' + fmt(s.inferredNumbers || 0) + '；文字樣式 ' + fmt(s.textStylesCreated || 0) + '（套用 ' + fmt(s.textStylesApplied || 0) + ' 次）');
+    li(notes, '變數綁定 API 成功 ' + fmt(s.bound || 0) + ' 次，失敗 ' + fmt(s.bindingFailures || 0) + ' 次（不含 Instance 繼承）');
+    if (s.flows) li(notes, '建立 ' + fmt(s.flows) + ' 個 Flow 起點（每頁一個），可直接按播放鈕從任一頁開始');
+    if (s.screens > 1) li(notes, '建立 ' + fmt(s.screens) + ' 個尺寸的畫面，由左到右依序排列');
+    if (s.hoverSets) li(notes, '建立 ' + fmt(s.hoverSets) + ' 組 Hover 變體（Default／Hover 加 Smart Animate）' + (s.hoverSkipped ? '，' + fmt(s.hoverSkipped) + ' 個縮放／位移效果因 Auto Layout 限制略過' : ''));
+    if (s.interactive) li(notes, fmt(s.interactive) + ' 個可點擊元素沒有網址，可到「連線」分頁指定跳轉');
+    if (s.sharedGroups) li(notes, '全站共用候選：' + fmt(s.sharedGroups) + ' 組／' + fmt(s.sharedCandidates) + ' 個節點（候選不等於實際建立）');
+    if (s.categoryCount) li(notes, '元件庫分類：' + fmt(s.categoryCount) + ' 類；文字屬性：' + fmt(s.textProperties || 0) + ' 組');
+    if (s.componentDefs) li(notes, '建立 ' + fmt(s.componentDefs) + ' 個 Component、' + fmt(s.instances) + ' 個 Instance');
+    if (s.linksNavigate || s.linksUrl) li(notes, 'Prototype 連線：頁面跳轉 ' + fmt(s.linksNavigate) + ' 條、外部網址 ' + fmt(s.linksUrl) + ' 條');
+    if (s.linksUrl) li(notes, '外部網址在 Figma 原型裡會先經過「離開 Figma」確認頁，這是 Figma 的規定、外掛無法略過；把目標頁面也匯入，就會變成站內跳轉');
+    else li(notes, '沒有可轉成連線的連結（網站若用按鈕導覽，頁面裡沒有網址可讀）');
+    if (s.imagesFailed) li(notes, fmt(s.imagesFailed) + ' 張圖片無法載入，已用灰色佔位');
+    if (msg.fontFallbacks && msg.fontFallbacks.length) li(notes, '字體改用 Inter：' + msg.fontFallbacks.slice(0, 6).join('、') + (msg.fontFallbacks.length > 6 ? ' 等' : ''));
+
+    const w = msg.warnings || [];
+    $('rWarnWrap').hidden = !w.length;
+    $('rWarn').textContent = '';
+    if (w.length) {
+      $('rWarnSummary').textContent = '詳細訊息（' + w.length + '）';
+      w.forEach((x) => li($('rWarn'), x));
+    }
+    $('result').classList.add('show');
+    $('btnReset').hidden = false;
+  }
+
+  function renderFlow(msg) {
+    const list = $('flowList');
+    list.textContent = '';
+    if (!msg.rows.length) {
+      const p = document.createElement('p');
+      p.className = 'fempty';
+      p.textContent = '沒有找到沒有網址的可點擊元素。可能是頁面用 <a href> 導覽（已自動連線），或尚未匯入。';
+      list.appendChild(p);
+      return;
+    }
+    const groups = new Map();
+    msg.rows.forEach((r) => {
+      const k = r.screenName || '（未知）';
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(r);
+    });
+    groups.forEach((rows, name) => {
+      const h = document.createElement('div');
+      h.className = 'fgroup';
+      h.textContent = name;
+      list.appendChild(h);
+      rows.forEach((r) => {
+        const row = document.createElement('div');
+        row.className = 'frow';
+        const lab = document.createElement('button');
+        lab.type = 'button';
+        lab.className = 'flabel';
+        lab.textContent = r.label || '（無文字）';
+        if (r.count > 1) {
+          const small = document.createElement('small');
+          small.textContent = '  ×' + r.count;
+          lab.appendChild(small);
+        }
+        lab.title = '在畫布上選取';
+        lab.onclick = () => send({ type: 'focus', id: r.id });
+        const sel = document.createElement('select');
+        sel.setAttribute('aria-label', '連到 ' + (r.label || ''));
+        const none = document.createElement('option');
+        none.value = '';
+        none.textContent = '（不連線）';
+        sel.appendChild(none);
+        msg.screens.filter((sc) => sc.id !== r.screenId).forEach((sc) => {
+          const o = document.createElement('option');
+          o.value = sc.id;
+          o.textContent = '→ ' + sc.name;
+          sel.appendChild(o);
+        });
+        sel.value = r.dest || '';
+        sel.onchange = () => send({ type: 'setLink', id: r.id, dest: sel.value });
+        row.appendChild(lab);
+        row.appendChild(sel);
+        list.appendChild(row);
+      });
+    });
+  }
+
+  window.onmessage = (e) => {
+    const msg = e.data && e.data.pluginMessage;
+    if (!msg) return;
+    if (msg.type === 'init') {
+      if (msg.options) {
+        $('optVars').checked = msg.options.variables !== false;
+        $('optAL').checked = msg.options.autoLayout !== false;
+        $('optComp').checked = msg.options.components !== false;
+        $('optHover').checked = msg.options.hover !== false;
+      }
+    } else if (msg.type === 'flow') {
+      renderFlow(msg);
+    } else if (msg.type === 'flowError') {
+      $('flowList').textContent = '';
+      const p = document.createElement('p');
+      p.className = 'fempty';
+      p.textContent = '連線面板發生錯誤：' + msg.message;
+      $('flowList').appendChild(p);
+    } else if (msg.type === 'progress') {
+      $('fill').style.width = msg.pct + '%';
+      $('progressText').textContent = msg.text;
+    } else if (msg.type === 'done') {
+      showResult(msg);
+      setImporting(false);
+    } else if (msg.type === 'error') {
+      setImporting(false);
+      $('btnImport').hidden = false;
+      setInfo('匯入失敗：' + msg.message, 'err');
+    }
+  };
+</script>
+</body>
+</html>

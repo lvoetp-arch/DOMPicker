@@ -1,0 +1,1888 @@
+{
+  "meta": {
+    "generator": "Web2Figma Pro",
+    "version": "1.2.0",
+    "schema": 1,
+    "url": "https://example.com/",
+    "title": "Sample card",
+    "capturedAt": "2026-11-27T00:00:00Z",
+    "device": "all",
+    "stats": {
+      "layers": 18,
+      "variables": {
+        "total": 4
+      }
+    }
+  },
+  "variables": {
+    "--primary": {
+      "name": "--primary",
+      "figmaName": "primary",
+      "type": "COLOR",
+      "value": {
+        "r": 0.2,
+        "g": 0.4,
+        "b": 1,
+        "a": 1
+      },
+      "raw": "#3366ff"
+    },
+    "--surface": {
+      "name": "--surface",
+      "figmaName": "surface",
+      "type": "COLOR",
+      "value": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "raw": "#ffffff"
+    },
+    "--radius": {
+      "name": "--radius",
+      "figmaName": "radius",
+      "type": "FLOAT",
+      "value": 16,
+      "unit": "px",
+      "raw": "1rem"
+    },
+    "--space-4": {
+      "name": "--space-4",
+      "figmaName": "space/4",
+      "type": "FLOAT",
+      "value": 16,
+      "unit": "px",
+      "raw": "1rem"
+    },
+    "--font-sans": {
+      "name": "--font-sans",
+      "figmaName": "font/sans",
+      "type": "STRING",
+      "value": "Inter",
+      "raw": "Inter"
+    }
+  },
+  "breakpoints": [
+    {
+      "device": "mobile",
+      "width": 360,
+      "meta": {
+        "generator": "Web2Figma Pro",
+        "version": "1.2.0",
+        "schema": 1,
+        "url": "https://example.com/",
+        "title": "Sample card",
+        "capturedAt": "2026-11-27T00:00:00Z",
+        "device": "mobile",
+        "stats": {
+          "layers": 18,
+          "variables": {
+            "total": 4
+          }
+        }
+      },
+      "tree": {
+        "id": "root",
+        "type": "FRAME",
+        "name": "Sample card",
+        "tag": "html",
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 860,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "angle": 135,
+            "stops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 0.93,
+                  "g": 0.95,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.85,
+                  "g": 0.9,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "clipsContent": true,
+        "children": [
+          {
+            "id": "n1",
+            "type": "FRAME",
+            "name": "div.card",
+            "tag": "div",
+            "x": 20,
+            "y": 40,
+            "width": 320,
+            "height": 800,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                },
+                "opacity": 1,
+                "boundVariableName": "--surface"
+              }
+            ],
+            "cornerRadius": 16,
+            "boundVariableNames": {
+              "cornerRadius": "--radius",
+              "itemSpacing": "--space-4",
+              "paddingTop": "--space-4",
+              "paddingRight": "--space-4",
+              "paddingBottom": "--space-4",
+              "paddingLeft": "--space-4"
+            },
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 0.9,
+                  "g": 0.9,
+                  "b": 0.92
+                },
+                "opacity": 1
+              }
+            ],
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "x": 0,
+                "y": 8,
+                "blur": 24,
+                "spread": -4,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0.12
+                },
+                "visible": true
+              },
+              {
+                "type": "BACKGROUND_BLUR",
+                "radius": 12,
+                "visible": true
+              }
+            ],
+            "clipsContent": true,
+            "autoLayout": {
+              "mode": "VERTICAL",
+              "itemSpacing": 16,
+              "padding": {
+                "top": 16,
+                "right": 16,
+                "bottom": 16,
+                "left": 16
+              },
+              "primaryAxisAlign": "MIN",
+              "counterAxisAlign": "MIN"
+            },
+            "children": [
+              {
+                "id": "n2",
+                "type": "IMAGE",
+                "name": "img.cover",
+                "tag": "img",
+                "x": 16,
+                "y": 16,
+                "width": 368,
+                "height": 160,
+                "layoutAlign": "STRETCH",
+                "cornerRadius": 8,
+                "image": {
+                  "src": "https://placehold.co/736x320.png"
+                },
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "url": "https://placehold.co/736x320.png",
+                    "scaleMode": "FILL"
+                  }
+                ]
+              },
+              {
+                "id": "n3",
+                "type": "TEXT",
+                "name": "Hello Figma",
+                "x": 16,
+                "y": 192,
+                "width": 120,
+                "height": 28,
+                "text": {
+                  "characters": "Hello Figma",
+                  "fontFamily": "Inter",
+                  "fontSize": 22,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 28
+                  },
+                  "letterSpacing": 0,
+                  "textAlign": "LEFT",
+                  "textDecoration": "NONE",
+                  "textCase": "ORIGINAL",
+                  "textAutoResize": "WIDTH_AND_HEIGHT",
+                  "lineCount": 1
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.1,
+                      "g": 0.1,
+                      "b": 0.12
+                    },
+                    "opacity": 1
+                  }
+                ]
+              },
+              {
+                "id": "n4",
+                "type": "TEXT",
+                "name": "desc",
+                "x": 16,
+                "y": 236,
+                "width": 368,
+                "height": 40,
+                "text": {
+                  "characters": "This sample uses a font that does not exist on most machines, so it should fall back to Inter without errors.",
+                  "fontFamily": "Definitely Not A Real Font",
+                  "fontSize": 14,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": 0,
+                  "textAlign": "LEFT",
+                  "textDecoration": "NONE",
+                  "textCase": "ORIGINAL",
+                  "textAutoResize": "HEIGHT",
+                  "lineCount": 2
+                },
+                "layoutAlign": "STRETCH",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.4,
+                      "g": 0.4,
+                      "b": 0.45
+                    },
+                    "opacity": 1
+                  }
+                ]
+              },
+              {
+                "id": "n5",
+                "type": "FRAME",
+                "name": "div.row",
+                "tag": "div",
+                "x": 16,
+                "y": 292,
+                "width": 368,
+                "height": 32,
+                "layoutAlign": "STRETCH",
+                "autoLayout": {
+                  "mode": "HORIZONTAL",
+                  "itemSpacing": 8,
+                  "padding": {
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "primaryAxisAlign": "SPACE_BETWEEN",
+                  "counterAxisAlign": "CENTER"
+                },
+                "children": [
+                  {
+                    "id": "n6",
+                    "type": "SVG",
+                    "name": "svg",
+                    "tag": "svg",
+                    "x": 0,
+                    "y": 4,
+                    "width": 24,
+                    "height": 24,
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#3366ff\"/></svg>"
+                  },
+                  {
+                    "id": "nb",
+                    "type": "FRAME",
+                    "name": "Button — 更多資訊",
+                    "tag": "button",
+                    "x": 140,
+                    "y": 0,
+                    "width": 100,
+                    "height": 32,
+                    "cornerRadius": 8,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.2,
+                          "g": 0.4,
+                          "b": 1
+                        },
+                        "opacity": 1
+                      }
+                    ],
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "interactive": {
+                      "label": "更多資訊"
+                    },
+                    "autoLayout": {
+                      "mode": "HORIZONTAL",
+                      "itemSpacing": 0,
+                      "padding": {
+                        "top": 6,
+                        "right": 12,
+                        "bottom": 6,
+                        "left": 12
+                      },
+                      "primaryAxisAlign": "CENTER",
+                      "counterAxisAlign": "CENTER"
+                    },
+                    "children": [
+                      {
+                        "id": "nbt",
+                        "type": "TEXT",
+                        "name": "更多資訊",
+                        "x": 12,
+                        "y": 6,
+                        "width": 76,
+                        "height": 20,
+                        "text": {
+                          "characters": "更多資訊",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 600,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.2,
+                              "g": 0.4,
+                              "b": 1
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "n7",
+                    "type": "FRAME",
+                    "name": "button",
+                    "tag": "button",
+                    "x": 264,
+                    "y": 0,
+                    "width": 104,
+                    "height": 32,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.2,
+                          "g": 0.4,
+                          "b": 1
+                        },
+                        "opacity": 1,
+                        "boundVariableName": "--primary"
+                      }
+                    ],
+                    "cornerRadius": 8,
+                    "autoLayout": {
+                      "mode": "HORIZONTAL",
+                      "itemSpacing": 0,
+                      "padding": {
+                        "top": 6,
+                        "right": 16,
+                        "bottom": 6,
+                        "left": 16
+                      },
+                      "primaryAxisAlign": "CENTER",
+                      "counterAxisAlign": "CENTER"
+                    },
+                    "children": [
+                      {
+                        "id": "n8",
+                        "type": "TEXT",
+                        "name": "Get started",
+                        "x": 16,
+                        "y": 6,
+                        "width": 72,
+                        "height": 20,
+                        "text": {
+                          "characters": "Get started",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 600,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "CENTER",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      }
+                    ],
+                    "link": {
+                      "href": "https://example.com/about"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "row2",
+                "type": "FRAME",
+                "name": "div.tiles",
+                "tag": "div",
+                "x": 16,
+                "y": 340,
+                "width": 288,
+                "height": 392,
+                "layoutAlign": "STRETCH",
+                "autoLayout": {
+                  "mode": "VERTICAL",
+                  "itemSpacing": 16,
+                  "padding": {
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "primaryAxisAlign": "MIN",
+                  "counterAxisAlign": "MIN"
+                },
+                "children": [
+                  {
+                    "id": "t1",
+                    "type": "FRAME",
+                    "name": "a.tile",
+                    "tag": "a",
+                    "x": 0,
+                    "y": 0,
+                    "width": 110,
+                    "height": 120,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.95,
+                          "g": 0.96,
+                          "b": 0.98
+                        },
+                        "opacity": 1
+                      }
+                    ],
+                    "cornerRadius": 8,
+                    "component": {
+                      "key": "c_demo_tile",
+                      "main": true
+                    },
+                    "link": {
+                      "href": "https://example.com/watch/1"
+                    },
+                    "autoLayout": {
+                      "mode": "VERTICAL",
+                      "itemSpacing": 6,
+                      "padding": {
+                        "top": 8,
+                        "right": 8,
+                        "bottom": 8,
+                        "left": 8
+                      },
+                      "primaryAxisAlign": "MIN",
+                      "counterAxisAlign": "MIN"
+                    },
+                    "children": [
+                      {
+                        "id": "ti1",
+                        "type": "IMAGE",
+                        "name": "img",
+                        "tag": "img",
+                        "x": 8,
+                        "y": 8,
+                        "width": 94,
+                        "height": 60,
+                        "layoutAlign": "STRETCH",
+                        "cornerRadius": 6,
+                        "image": {
+                          "src": "https://placehold.co/188x120/3366ff/ffffff.png"
+                        },
+                        "fills": [
+                          {
+                            "type": "IMAGE",
+                            "url": "https://placehold.co/188x120/3366ff/ffffff.png",
+                            "scaleMode": "FILL"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tt1",
+                        "type": "TEXT",
+                        "name": "Episode 1",
+                        "x": 8,
+                        "y": 74,
+                        "width": 60,
+                        "height": 19,
+                        "text": {
+                          "characters": "Episode 1",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 600,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.1,
+                              "g": 0.1,
+                              "b": 0.12
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ts1",
+                        "type": "TEXT",
+                        "name": "Pilot",
+                        "x": 8,
+                        "y": 94,
+                        "width": 80,
+                        "height": 17,
+                        "text": {
+                          "characters": "Pilot",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": 400,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.4,
+                              "g": 0.4,
+                              "b": 0.45
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      }
+                    ],
+                    "hover": {
+                      "duration": 0.25,
+                      "easing": "ease-out",
+                      "changes": [
+                        {
+                          "id": "t1",
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "color": {
+                                "r": 0.88,
+                                "g": 0.92,
+                                "b": 1
+                              },
+                              "opacity": 1
+                            }
+                          ],
+                          "effects": [
+                            {
+                              "type": "DROP_SHADOW",
+                              "x": 0,
+                              "y": 10,
+                              "blur": 24,
+                              "spread": -6,
+                              "color": {
+                                "r": 0.1,
+                                "g": 0.2,
+                                "b": 0.6,
+                                "a": 0.35
+                              },
+                              "visible": true
+                            }
+                          ]
+                        },
+                        {
+                          "id": "tt1",
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "color": {
+                                "r": 0.2,
+                                "g": 0.4,
+                                "b": 1
+                              },
+                              "opacity": 1
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "t2",
+                    "type": "FRAME",
+                    "name": "a.tile",
+                    "tag": "a",
+                    "x": 0,
+                    "y": 136,
+                    "width": 110,
+                    "height": 120,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.95,
+                          "g": 0.96,
+                          "b": 0.98
+                        },
+                        "opacity": 1
+                      }
+                    ],
+                    "cornerRadius": 8,
+                    "component": {
+                      "key": "c_demo_tile",
+                      "main": false
+                    },
+                    "link": {
+                      "href": "https://example.com/watch/2"
+                    },
+                    "autoLayout": {
+                      "mode": "VERTICAL",
+                      "itemSpacing": 6,
+                      "padding": {
+                        "top": 8,
+                        "right": 8,
+                        "bottom": 8,
+                        "left": 8
+                      },
+                      "primaryAxisAlign": "MIN",
+                      "counterAxisAlign": "MIN"
+                    },
+                    "children": [
+                      {
+                        "id": "ti2",
+                        "type": "IMAGE",
+                        "name": "img",
+                        "tag": "img",
+                        "x": 8,
+                        "y": 8,
+                        "width": 94,
+                        "height": 60,
+                        "layoutAlign": "STRETCH",
+                        "cornerRadius": 6,
+                        "image": {
+                          "src": "https://placehold.co/188x120/ff6633/ffffff.png"
+                        },
+                        "fills": [
+                          {
+                            "type": "IMAGE",
+                            "url": "https://placehold.co/188x120/ff6633/ffffff.png",
+                            "scaleMode": "FILL"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tt2",
+                        "type": "TEXT",
+                        "name": "Episode 2",
+                        "x": 8,
+                        "y": 74,
+                        "width": 60,
+                        "height": 19,
+                        "text": {
+                          "characters": "Episode 2",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 600,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.1,
+                              "g": 0.1,
+                              "b": 0.12
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ts2",
+                        "type": "TEXT",
+                        "name": "The chase",
+                        "x": 8,
+                        "y": 94,
+                        "width": 80,
+                        "height": 17,
+                        "text": {
+                          "characters": "The chase",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": 400,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.4,
+                              "g": 0.4,
+                              "b": 0.45
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "t3",
+                    "type": "FRAME",
+                    "name": "a.tile",
+                    "tag": "a",
+                    "x": 0,
+                    "y": 272,
+                    "width": 110,
+                    "height": 120,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.95,
+                          "g": 0.96,
+                          "b": 0.98
+                        },
+                        "opacity": 1
+                      }
+                    ],
+                    "cornerRadius": 8,
+                    "component": {
+                      "key": "c_demo_tile",
+                      "main": false
+                    },
+                    "link": {
+                      "href": "https://example.com/watch/3"
+                    },
+                    "autoLayout": {
+                      "mode": "VERTICAL",
+                      "itemSpacing": 6,
+                      "padding": {
+                        "top": 8,
+                        "right": 8,
+                        "bottom": 8,
+                        "left": 8
+                      },
+                      "primaryAxisAlign": "MIN",
+                      "counterAxisAlign": "MIN"
+                    },
+                    "children": [
+                      {
+                        "id": "ti3",
+                        "type": "IMAGE",
+                        "name": "img",
+                        "tag": "img",
+                        "x": 8,
+                        "y": 8,
+                        "width": 94,
+                        "height": 60,
+                        "layoutAlign": "STRETCH",
+                        "cornerRadius": 6,
+                        "image": {
+                          "src": "https://placehold.co/188x120/33aa66/ffffff.png"
+                        },
+                        "fills": [
+                          {
+                            "type": "IMAGE",
+                            "url": "https://placehold.co/188x120/33aa66/ffffff.png",
+                            "scaleMode": "FILL"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tt3",
+                        "type": "TEXT",
+                        "name": "Episode 3",
+                        "x": 8,
+                        "y": 74,
+                        "width": 60,
+                        "height": 19,
+                        "text": {
+                          "characters": "Episode 3",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 600,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.1,
+                              "g": 0.1,
+                              "b": 0.12
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ts3",
+                        "type": "TEXT",
+                        "name": "Finale",
+                        "x": 8,
+                        "y": 94,
+                        "width": 80,
+                        "height": 17,
+                        "text": {
+                          "characters": "Finale",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": 400,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.4,
+                              "g": 0.4,
+                              "b": 0.45
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "device": "desktop",
+      "width": 480,
+      "meta": {
+        "generator": "Web2Figma Pro",
+        "version": "1.2.0",
+        "schema": 1,
+        "url": "https://example.com/",
+        "title": "Sample card",
+        "capturedAt": "2026-11-27T00:00:00Z",
+        "device": "desktop",
+        "stats": {
+          "layers": 18,
+          "variables": {
+            "total": 4
+          }
+        }
+      },
+      "tree": {
+        "id": "root",
+        "type": "FRAME",
+        "name": "Sample card",
+        "tag": "html",
+        "x": 0,
+        "y": 0,
+        "width": 480,
+        "height": 560,
+        "fills": [
+          {
+            "type": "GRADIENT_LINEAR",
+            "angle": 135,
+            "stops": [
+              {
+                "position": 0,
+                "color": {
+                  "r": 0.93,
+                  "g": 0.95,
+                  "b": 1,
+                  "a": 1
+                }
+              },
+              {
+                "position": 1,
+                "color": {
+                  "r": 0.85,
+                  "g": 0.9,
+                  "b": 1,
+                  "a": 1
+                }
+              }
+            ]
+          }
+        ],
+        "clipsContent": true,
+        "children": [
+          {
+            "id": "n1",
+            "type": "FRAME",
+            "name": "div.card",
+            "tag": "div",
+            "x": 40,
+            "y": 40,
+            "width": 400,
+            "height": 480,
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                },
+                "opacity": 1,
+                "boundVariableName": "--surface"
+              }
+            ],
+            "cornerRadius": 16,
+            "boundVariableNames": {
+              "cornerRadius": "--radius",
+              "itemSpacing": "--space-4",
+              "paddingTop": "--space-4",
+              "paddingRight": "--space-4",
+              "paddingBottom": "--space-4",
+              "paddingLeft": "--space-4"
+            },
+            "strokes": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 0.9,
+                  "g": 0.9,
+                  "b": 0.92
+                },
+                "opacity": 1
+              }
+            ],
+            "strokeWeight": 1,
+            "strokeAlign": "INSIDE",
+            "effects": [
+              {
+                "type": "DROP_SHADOW",
+                "x": 0,
+                "y": 8,
+                "blur": 24,
+                "spread": -4,
+                "color": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 0.12
+                },
+                "visible": true
+              },
+              {
+                "type": "BACKGROUND_BLUR",
+                "radius": 12,
+                "visible": true
+              }
+            ],
+            "clipsContent": true,
+            "autoLayout": {
+              "mode": "VERTICAL",
+              "itemSpacing": 16,
+              "padding": {
+                "top": 16,
+                "right": 16,
+                "bottom": 16,
+                "left": 16
+              },
+              "primaryAxisAlign": "MIN",
+              "counterAxisAlign": "MIN"
+            },
+            "children": [
+              {
+                "id": "n2",
+                "type": "IMAGE",
+                "name": "img.cover",
+                "tag": "img",
+                "x": 16,
+                "y": 16,
+                "width": 368,
+                "height": 160,
+                "layoutAlign": "STRETCH",
+                "cornerRadius": 8,
+                "image": {
+                  "src": "https://placehold.co/736x320.png"
+                },
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "url": "https://placehold.co/736x320.png",
+                    "scaleMode": "FILL"
+                  }
+                ]
+              },
+              {
+                "id": "n3",
+                "type": "TEXT",
+                "name": "Hello Figma",
+                "x": 16,
+                "y": 192,
+                "width": 120,
+                "height": 28,
+                "text": {
+                  "characters": "Hello Figma",
+                  "fontFamily": "Inter",
+                  "fontSize": 22,
+                  "fontWeight": 700,
+                  "fontStyle": "normal",
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 28
+                  },
+                  "letterSpacing": 0,
+                  "textAlign": "LEFT",
+                  "textDecoration": "NONE",
+                  "textCase": "ORIGINAL",
+                  "textAutoResize": "WIDTH_AND_HEIGHT",
+                  "lineCount": 1
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.1,
+                      "g": 0.1,
+                      "b": 0.12
+                    },
+                    "opacity": 1
+                  }
+                ]
+              },
+              {
+                "id": "n4",
+                "type": "TEXT",
+                "name": "desc",
+                "x": 16,
+                "y": 236,
+                "width": 368,
+                "height": 40,
+                "text": {
+                  "characters": "This sample uses a font that does not exist on most machines, so it should fall back to Inter without errors.",
+                  "fontFamily": "Definitely Not A Real Font",
+                  "fontSize": 14,
+                  "fontWeight": 400,
+                  "fontStyle": "normal",
+                  "lineHeight": {
+                    "unit": "PIXELS",
+                    "value": 20
+                  },
+                  "letterSpacing": 0,
+                  "textAlign": "LEFT",
+                  "textDecoration": "NONE",
+                  "textCase": "ORIGINAL",
+                  "textAutoResize": "HEIGHT",
+                  "lineCount": 2
+                },
+                "layoutAlign": "STRETCH",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "color": {
+                      "r": 0.4,
+                      "g": 0.4,
+                      "b": 0.45
+                    },
+                    "opacity": 1
+                  }
+                ]
+              },
+              {
+                "id": "n5",
+                "type": "FRAME",
+                "name": "div.row",
+                "tag": "div",
+                "x": 16,
+                "y": 292,
+                "width": 368,
+                "height": 32,
+                "layoutAlign": "STRETCH",
+                "autoLayout": {
+                  "mode": "HORIZONTAL",
+                  "itemSpacing": 8,
+                  "padding": {
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "primaryAxisAlign": "SPACE_BETWEEN",
+                  "counterAxisAlign": "CENTER"
+                },
+                "children": [
+                  {
+                    "id": "n6",
+                    "type": "SVG",
+                    "name": "svg",
+                    "tag": "svg",
+                    "x": 0,
+                    "y": 4,
+                    "width": 24,
+                    "height": 24,
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#3366ff\"/></svg>"
+                  },
+                  {
+                    "id": "nb",
+                    "type": "FRAME",
+                    "name": "Button — 更多資訊",
+                    "tag": "button",
+                    "x": 140,
+                    "y": 0,
+                    "width": 100,
+                    "height": 32,
+                    "cornerRadius": 8,
+                    "strokes": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.2,
+                          "g": 0.4,
+                          "b": 1
+                        },
+                        "opacity": 1
+                      }
+                    ],
+                    "strokeWeight": 1,
+                    "strokeAlign": "INSIDE",
+                    "interactive": {
+                      "label": "更多資訊"
+                    },
+                    "autoLayout": {
+                      "mode": "HORIZONTAL",
+                      "itemSpacing": 0,
+                      "padding": {
+                        "top": 6,
+                        "right": 12,
+                        "bottom": 6,
+                        "left": 12
+                      },
+                      "primaryAxisAlign": "CENTER",
+                      "counterAxisAlign": "CENTER"
+                    },
+                    "children": [
+                      {
+                        "id": "nbt",
+                        "type": "TEXT",
+                        "name": "更多資訊",
+                        "x": 12,
+                        "y": 6,
+                        "width": 76,
+                        "height": 20,
+                        "text": {
+                          "characters": "更多資訊",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 600,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.2,
+                              "g": 0.4,
+                              "b": 1
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "n7",
+                    "type": "FRAME",
+                    "name": "button",
+                    "tag": "button",
+                    "x": 264,
+                    "y": 0,
+                    "width": 104,
+                    "height": 32,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.2,
+                          "g": 0.4,
+                          "b": 1
+                        },
+                        "opacity": 1,
+                        "boundVariableName": "--primary"
+                      }
+                    ],
+                    "cornerRadius": 8,
+                    "autoLayout": {
+                      "mode": "HORIZONTAL",
+                      "itemSpacing": 0,
+                      "padding": {
+                        "top": 6,
+                        "right": 16,
+                        "bottom": 6,
+                        "left": 16
+                      },
+                      "primaryAxisAlign": "CENTER",
+                      "counterAxisAlign": "CENTER"
+                    },
+                    "children": [
+                      {
+                        "id": "n8",
+                        "type": "TEXT",
+                        "name": "Get started",
+                        "x": 16,
+                        "y": 6,
+                        "width": 72,
+                        "height": 20,
+                        "text": {
+                          "characters": "Get started",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 600,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "CENTER",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 1,
+                              "g": 1,
+                              "b": 1
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      }
+                    ],
+                    "link": {
+                      "href": "https://example.com/about"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "row2",
+                "type": "FRAME",
+                "name": "div.tiles",
+                "tag": "div",
+                "x": 16,
+                "y": 340,
+                "width": 368,
+                "height": 120,
+                "layoutAlign": "STRETCH",
+                "autoLayout": {
+                  "mode": "HORIZONTAL",
+                  "itemSpacing": 16,
+                  "padding": {
+                    "top": 0,
+                    "right": 0,
+                    "bottom": 0,
+                    "left": 0
+                  },
+                  "primaryAxisAlign": "MIN",
+                  "counterAxisAlign": "MIN"
+                },
+                "children": [
+                  {
+                    "id": "t1",
+                    "type": "FRAME",
+                    "name": "a.tile",
+                    "tag": "a",
+                    "x": 0,
+                    "y": 0,
+                    "width": 110,
+                    "height": 120,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.95,
+                          "g": 0.96,
+                          "b": 0.98
+                        },
+                        "opacity": 1
+                      }
+                    ],
+                    "cornerRadius": 8,
+                    "component": {
+                      "key": "c_demo_tile",
+                      "main": true
+                    },
+                    "link": {
+                      "href": "https://example.com/watch/1"
+                    },
+                    "autoLayout": {
+                      "mode": "VERTICAL",
+                      "itemSpacing": 6,
+                      "padding": {
+                        "top": 8,
+                        "right": 8,
+                        "bottom": 8,
+                        "left": 8
+                      },
+                      "primaryAxisAlign": "MIN",
+                      "counterAxisAlign": "MIN"
+                    },
+                    "children": [
+                      {
+                        "id": "ti1",
+                        "type": "IMAGE",
+                        "name": "img",
+                        "tag": "img",
+                        "x": 8,
+                        "y": 8,
+                        "width": 94,
+                        "height": 60,
+                        "layoutAlign": "STRETCH",
+                        "cornerRadius": 6,
+                        "image": {
+                          "src": "https://placehold.co/188x120/3366ff/ffffff.png"
+                        },
+                        "fills": [
+                          {
+                            "type": "IMAGE",
+                            "url": "https://placehold.co/188x120/3366ff/ffffff.png",
+                            "scaleMode": "FILL"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tt1",
+                        "type": "TEXT",
+                        "name": "Episode 1",
+                        "x": 8,
+                        "y": 74,
+                        "width": 60,
+                        "height": 19,
+                        "text": {
+                          "characters": "Episode 1",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 600,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.1,
+                              "g": 0.1,
+                              "b": 0.12
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ts1",
+                        "type": "TEXT",
+                        "name": "Pilot",
+                        "x": 8,
+                        "y": 94,
+                        "width": 80,
+                        "height": 17,
+                        "text": {
+                          "characters": "Pilot",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": 400,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.4,
+                              "g": 0.4,
+                              "b": 0.45
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      }
+                    ],
+                    "hover": {
+                      "duration": 0.25,
+                      "easing": "ease-out",
+                      "changes": [
+                        {
+                          "id": "t1",
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "color": {
+                                "r": 0.88,
+                                "g": 0.92,
+                                "b": 1
+                              },
+                              "opacity": 1
+                            }
+                          ],
+                          "effects": [
+                            {
+                              "type": "DROP_SHADOW",
+                              "x": 0,
+                              "y": 10,
+                              "blur": 24,
+                              "spread": -6,
+                              "color": {
+                                "r": 0.1,
+                                "g": 0.2,
+                                "b": 0.6,
+                                "a": 0.35
+                              },
+                              "visible": true
+                            }
+                          ]
+                        },
+                        {
+                          "id": "tt1",
+                          "fills": [
+                            {
+                              "type": "SOLID",
+                              "color": {
+                                "r": 0.2,
+                                "g": 0.4,
+                                "b": 1
+                              },
+                              "opacity": 1
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "t2",
+                    "type": "FRAME",
+                    "name": "a.tile",
+                    "tag": "a",
+                    "x": 126,
+                    "y": 0,
+                    "width": 110,
+                    "height": 120,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.95,
+                          "g": 0.96,
+                          "b": 0.98
+                        },
+                        "opacity": 1
+                      }
+                    ],
+                    "cornerRadius": 8,
+                    "component": {
+                      "key": "c_demo_tile",
+                      "main": false
+                    },
+                    "link": {
+                      "href": "https://example.com/watch/2"
+                    },
+                    "autoLayout": {
+                      "mode": "VERTICAL",
+                      "itemSpacing": 6,
+                      "padding": {
+                        "top": 8,
+                        "right": 8,
+                        "bottom": 8,
+                        "left": 8
+                      },
+                      "primaryAxisAlign": "MIN",
+                      "counterAxisAlign": "MIN"
+                    },
+                    "children": [
+                      {
+                        "id": "ti2",
+                        "type": "IMAGE",
+                        "name": "img",
+                        "tag": "img",
+                        "x": 8,
+                        "y": 8,
+                        "width": 94,
+                        "height": 60,
+                        "layoutAlign": "STRETCH",
+                        "cornerRadius": 6,
+                        "image": {
+                          "src": "https://placehold.co/188x120/ff6633/ffffff.png"
+                        },
+                        "fills": [
+                          {
+                            "type": "IMAGE",
+                            "url": "https://placehold.co/188x120/ff6633/ffffff.png",
+                            "scaleMode": "FILL"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tt2",
+                        "type": "TEXT",
+                        "name": "Episode 2",
+                        "x": 8,
+                        "y": 74,
+                        "width": 60,
+                        "height": 19,
+                        "text": {
+                          "characters": "Episode 2",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 600,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.1,
+                              "g": 0.1,
+                              "b": 0.12
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ts2",
+                        "type": "TEXT",
+                        "name": "The chase",
+                        "x": 8,
+                        "y": 94,
+                        "width": 80,
+                        "height": 17,
+                        "text": {
+                          "characters": "The chase",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": 400,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.4,
+                              "g": 0.4,
+                              "b": 0.45
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "t3",
+                    "type": "FRAME",
+                    "name": "a.tile",
+                    "tag": "a",
+                    "x": 252,
+                    "y": 0,
+                    "width": 110,
+                    "height": 120,
+                    "fills": [
+                      {
+                        "type": "SOLID",
+                        "color": {
+                          "r": 0.95,
+                          "g": 0.96,
+                          "b": 0.98
+                        },
+                        "opacity": 1
+                      }
+                    ],
+                    "cornerRadius": 8,
+                    "component": {
+                      "key": "c_demo_tile",
+                      "main": false
+                    },
+                    "link": {
+                      "href": "https://example.com/watch/3"
+                    },
+                    "autoLayout": {
+                      "mode": "VERTICAL",
+                      "itemSpacing": 6,
+                      "padding": {
+                        "top": 8,
+                        "right": 8,
+                        "bottom": 8,
+                        "left": 8
+                      },
+                      "primaryAxisAlign": "MIN",
+                      "counterAxisAlign": "MIN"
+                    },
+                    "children": [
+                      {
+                        "id": "ti3",
+                        "type": "IMAGE",
+                        "name": "img",
+                        "tag": "img",
+                        "x": 8,
+                        "y": 8,
+                        "width": 94,
+                        "height": 60,
+                        "layoutAlign": "STRETCH",
+                        "cornerRadius": 6,
+                        "image": {
+                          "src": "https://placehold.co/188x120/33aa66/ffffff.png"
+                        },
+                        "fills": [
+                          {
+                            "type": "IMAGE",
+                            "url": "https://placehold.co/188x120/33aa66/ffffff.png",
+                            "scaleMode": "FILL"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "tt3",
+                        "type": "TEXT",
+                        "name": "Episode 3",
+                        "x": 8,
+                        "y": 74,
+                        "width": 60,
+                        "height": 19,
+                        "text": {
+                          "characters": "Episode 3",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": 600,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.1,
+                              "g": 0.1,
+                              "b": 0.12
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      },
+                      {
+                        "id": "ts3",
+                        "type": "TEXT",
+                        "name": "Finale",
+                        "x": 8,
+                        "y": 94,
+                        "width": 80,
+                        "height": 17,
+                        "text": {
+                          "characters": "Finale",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": 400,
+                          "fontStyle": "normal",
+                          "lineHeight": {
+                            "unit": "AUTO"
+                          },
+                          "letterSpacing": 0,
+                          "textAlign": "LEFT",
+                          "textDecoration": "NONE",
+                          "textCase": "ORIGINAL",
+                          "textAutoResize": "WIDTH_AND_HEIGHT",
+                          "lineCount": 1
+                        },
+                        "fills": [
+                          {
+                            "type": "SOLID",
+                            "color": {
+                              "r": 0.4,
+                              "g": 0.4,
+                              "b": 0.45
+                            },
+                            "opacity": 1
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

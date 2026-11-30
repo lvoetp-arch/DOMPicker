@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=320">
+<title>Web2Figma Pro</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #141722;
+    --surface: #1b1f2d;
+    --line: #2a3043;
+    --text: #e9ebf3;
+    --muted: #8c94aa;
+    --accent: #8fa1ff;
+    --accent-ink: #0f1220;
+    --danger: #ff9a9a;
+    --ok: #86e6b8;
+    --font: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body {
+    width: 320px;
+    padding: 16px;
+    color: var(--text);
+    font: 13px/1.5 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  header img { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+  h1 { margin: 0; font-size: 15px; line-height: 1.2; font-weight: 650; letter-spacing: 0.01em; }
+  #host {
+    margin: 2px 0 0; color: var(--muted); font-size: 12px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;
+  }
+
+  fieldset { margin: 0; padding: 0; border: 0; }
+  .row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer;
+  }
+  .row-title { display: block; font-weight: 550; }
+  .row-sub { display: block; margin-top: 1px; color: var(--muted); font-size: 12px; }
+
+  .switch {
+    position: relative; flex: none; width: 34px; height: 20px; border-radius: 10px;
+    background: #2b3146; transition: background-color .15s;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+    border-radius: 50%; background: #c5cadb; transition: transform .15s, background-color .15s;
+  }
+  input[type="checkbox"]:checked + .switch { background: var(--accent); }
+  input[type="checkbox"]:checked + .switch::after { transform: translateX(14px); background: var(--accent-ink); }
+  input:focus-visible + .switch, select:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+
+  .field { display: block; padding: 10px 0 12px; border-top: 1px solid var(--line); }
+  .field > span { display: block; margin-bottom: 6px; font-weight: 550; }
+  select {
+    width: 100%; height: 34px; padding: 0 10px; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    font: inherit;
+  }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin: 4px 0 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .stat { padding: 10px 0 9px 12px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat:first-child { padding-left: 0; }
+  .stat b {
+    display: block; font-size: 22px; line-height: 1.15; font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span { color: var(--muted); font-size: 12px; }
+
+  .progress { height: 4px; border-radius: 2px; background: var(--surface); overflow: hidden; }
+  .bar { height: 100%; width: 0; background: var(--accent); border-radius: 2px; transition: width .2s ease-out; }
+  .progress.indeterminate .bar { width: 35%; animation: slide 1.1s ease-in-out infinite alternate; }
+  @keyframes slide { from { margin-left: 0; } to { margin-left: 65%; } }
+  #status { min-height: 18px; margin: 8px 0 12px; color: var(--muted); font-size: 12px; }
+  #status.error { color: var(--danger); }
+  #status.ok { color: var(--ok); }
+
+  .actions { display: grid; gap: 8px; }
+  button {
+    height: 40px; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer;
+    transition: filter .15s, background-color .15s;
+  }
+  .primary { color: var(--accent-ink); background: var(--accent); border: 0; }
+  .primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .secondary { color: var(--text); background: transparent; border: 1px solid var(--line); }
+  .secondary:hover:not(:disabled) { background: var(--surface); }
+  button:disabled { opacity: .5; cursor: progress; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    .progress.indeterminate .bar { width: 100%; opacity: .5; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <div>
+      <h1>Web2Figma Pro</h1>
+      <p id="host">讀取目前分頁…</p>
+    </div>
+  </header>
+
+  <fieldset>
+    <legend class="sr-only">擷取內容</legend>
+    <label class="row">
+      <span>
+        <span class="row-title">擷取 CSS 變數（Variables）</span>
+        <span class="row-sub">顏色、間距、圓角，並標記使用處</span>
+      </span>
+      <input id="optVars" class="sr-only" type="checkbox" role="switch" checked>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+    <label class="row">
+      <span>
+        <span class="row-title">擷取陰影與毛玻璃特效（Effects）</span>
+        <span class="row-sub">box-shadow、backdrop-filter、模糊</span>
+      </span>
+      <input id="optFx" class="sr-only" type="checkbox" role="switch" checked>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+    <label class="row">
+      <span>
+        <span class="row-title">同時擷取站內連結的頁面</span>
+        <span class="row-sub">背景依序開啟最多 8 頁，需授權此網站，請保持視窗開啟</span>
+      </span>
+      <input id="optPages" class="sr-only" type="checkbox" role="switch">
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+    <label class="row">
+      <span>
+        <span class="row-title">整理成設計師好接手的檔案</span>
+        <span class="row-sub">語意圖層命名、合併空殼容器、Hover 與 Component</span>
+      </span>
+      <input id="optPolish" class="sr-only" type="checkbox" role="switch" checked>
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+  </fieldset>
+
+  <label class="field">
+    <span>選擇視窗裝置尺寸</span>
+    <select id="device">
+      <option value="current">目前視窗寬度</option>
+      <option value="desktop">Desktop 1440px</option>
+      <option value="mobile">Mobile 390px</option>
+      <option value="all">全部尺寸（手機＋平板＋桌面）</option>
+    </select>
+  </label>
+
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b id="statLayers">0</b><span>圖層</span></div>
+    <div class="stat"><b id="statVars">0</b><span>變數</span></div>
+    <div class="stat"><b id="statFx">0</b><span>特效</span></div>
+  </div>
+
+  <div id="progress" class="progress" role="progressbar" aria-label="擷取進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div id="bar" class="bar"></div>
+  </div>
+  <p id="status" aria-live="polite">準備就緒</p>
+
+  <div class="actions">
+    <button id="btnCopy" class="primary" type="button">一鍵複製設計資料</button>
+    <button id="btnDownload" class="secondary" type="button">下載 .json 設計檔</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

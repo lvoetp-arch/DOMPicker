@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "generator": "Web2Figma Pro",
+    "version": "1.1.0",
+    "schema": 1,
+    "url": "https://example.com/about",
+    "title": "About page",
+    "device": "desktop",
+    "stats": {
+      "layers": 4,
+      "variables": {
+        "total": 0
+      }
+    }
+  },
+  "variables": {},
+  "tree": {
+    "id": "root",
+    "type": "FRAME",
+    "name": "About page",
+    "tag": "html",
+    "x": 0,
+    "y": 0,
+    "width": 480,
+    "height": 240,
+    "fills": [
+      {
+        "type": "SOLID",
+        "color": {
+          "r": 0.98,
+          "g": 0.98,
+          "b": 1
+        },
+        "opacity": 1
+      }
+    ],
+    "clipsContent": true,
+    "children": [
+      {
+        "id": "p1",
+        "type": "TEXT",
+        "name": "About this sample",
+        "x": 40,
+        "y": 40,
+        "width": 300,
+        "height": 28,
+        "text": {
+          "characters": "About this sample",
+          "fontFamily": "Inter",
+          "fontSize": 22,
+          "fontWeight": 700,
+          "fontStyle": "normal",
+          "lineHeight": {
+            "unit": "AUTO"
+          },
+          "letterSpacing": 0,
+          "textAlign": "LEFT",
+          "textDecoration": "NONE",
+          "textCase": "ORIGINAL",
+          "textAutoResize": "WIDTH_AND_HEIGHT",
+          "lineCount": 1
+        },
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": {
+              "r": 0.1,
+              "g": 0.1,
+              "b": 0.12
+            },
+            "opacity": 1
+          }
+        ]
+      },
+      {
+        "id": "pb",
+        "type": "FRAME",
+        "name": "a.back",
+        "tag": "a",
+        "x": 40,
+        "y": 120,
+        "width": 120,
+        "height": 36,
+        "cornerRadius": 8,
+        "fills": [
+          {
+            "type": "SOLID",
+            "color": {
+              "r": 0.2,
+              "g": 0.4,
+              "b": 1
+            },
+            "opacity": 1
+          }
+        ],
+        "link": {
+          "href": "https://example.com/"
+        },
+        "children": [
+          {
+            "id": "pbt",
+            "type": "TEXT",
+            "name": "Back to home",
+            "x": 16,
+            "y": 8,
+            "width": 90,
+            "height": 19,
+            "text": {
+              "characters": "Back to home",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "fontStyle": "normal",
+              "lineHeight": {
+                "unit": "AUTO"
+              },
+              "letterSpacing": 0,
+              "textAlign": "LEFT",
+              "textDecoration": "NONE",
+              "textCase": "ORIGINAL",
+              "textAutoResize": "WIDTH_AND_HEIGHT",
+              "lineCount": 1
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                },
+                "opacity": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
