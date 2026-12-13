@@ -1,6 +1,6 @@
-/* Web2Figma Pro — Figma plugin main thread (plain JavaScript, no build step)
+/* DOMPicker — Figma plugin main thread (plain JavaScript, no build step)
  *
- * 讀取 Chrome 擴充功能 Web2Figma Pro 匯出的 JSON（schema 1），
+ * 讀取 Chrome 擴充功能 DOMPicker 匯出的 JSON（schema 1），
  * 在畫布上建立 Frame / Text / SVG / 圖片、Local Variables、Auto Layout 與 Effects。
  */
 
@@ -2131,7 +2131,7 @@ function captureReportsOf(screens) {
 async function runImport(data, options) {
   // 支援單頁、單頁多尺寸（breakpoints）、多頁（pages）
   const screens = screensOf(data);
-  if (!screens.length) throw new Error('這不是 Web2Figma Pro 匯出的 JSON（找不到 tree）。');
+  if (!screens.length) throw new Error('這不是 DOMPicker 匯出的 JSON（找不到 tree）。');
 
   const ctx = newCtx(options);
   const meta = data.meta || {};

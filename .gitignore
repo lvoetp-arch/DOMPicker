@@ -6,4 +6,5 @@ _backup/
 # 實際網站的擷取檔可能含個人或客戶資料
 captures/
 *-desktop.json
+dompicker-*.json
 web2figma-*.json

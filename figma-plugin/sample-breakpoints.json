@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generator": "Web2Figma Pro",
+    "generator": "DOMPicker",
     "version": "1.2.0",
     "schema": 1,
     "url": "https://example.com/",
@@ -68,7 +68,7 @@
       "device": "mobile",
       "width": 360,
       "meta": {
-        "generator": "Web2Figma Pro",
+        "generator": "DOMPicker",
         "version": "1.2.0",
         "schema": 1,
         "url": "https://example.com/",
@@ -978,7 +978,7 @@
       "device": "desktop",
       "width": 480,
       "meta": {
-        "generator": "Web2Figma Pro",
+        "generator": "DOMPicker",
         "version": "1.2.0",
         "schema": 1,
         "url": "https://example.com/",

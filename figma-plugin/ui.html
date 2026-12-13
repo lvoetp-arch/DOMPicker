@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>Web2Figma Pro</title>
+<title>DOMPicker</title>
 <style>
   /* themeColors: true 時，Figma 會注入 --figma-color-* 變數，自動跟隨亮色／深色。 */
   :root {
@@ -111,7 +111,7 @@
 </head>
 <body>
 <main>
-  <h1>Web2Figma Pro · Motion Beta</h1>
+  <h1>DOMPicker · Motion Beta</h1>
   <p class="lead">匯入由 Chrome 擴充功能擷取的網頁設計資料。</p>
 
   <div class="tabs" role="tablist">
@@ -297,7 +297,7 @@
     let obj;
     try { obj = JSON.parse(text); } catch (e) { setInfo('JSON 格式錯誤：' + e.message, 'err'); return; }
     if (!isCapture(obj)) {
-      setInfo('找不到 tree 欄位，這不像是 Web2Figma Pro 匯出的檔案。', 'err');
+      setInfo('找不到 tree 欄位，這不像是 DOMPicker 匯出的檔案。', 'err');
       return;
     }
     acceptObject(obj, label, '');
@@ -335,7 +335,7 @@
     for (const f of files) {
       let obj;
       try { obj = JSON.parse(await f.text()); } catch (e) { setInfo(f.name + ' 不是有效的 JSON：' + e.message, 'err'); return; }
-      if (!isCapture(obj)) { setInfo(f.name + ' 找不到 tree 欄位，這不像是 Web2Figma Pro 匯出的檔案。', 'err'); return; }
+      if (!isCapture(obj)) { setInfo(f.name + ' 找不到 tree 欄位，這不像是 DOMPicker 匯出的檔案。', 'err'); return; }
       objs.push(obj);
     }
     const { merged, replaced } = mergeCaptures(objs);

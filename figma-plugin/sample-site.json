@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generator": "Web2Figma Pro",
+    "generator": "DOMPicker",
     "version": "1.2.0",
     "schema": 1,
     "url": "https://example.com/",
@@ -69,7 +69,7 @@
       "url": "https://example.com/",
       "title": "Home",
       "meta": {
-        "generator": "Web2Figma Pro",
+        "generator": "DOMPicker",
         "version": "1.2.0",
         "schema": 1,
         "url": "https://example.com/",
@@ -1018,7 +1018,7 @@
       "url": "https://example.com/about",
       "title": "About",
       "meta": {
-        "generator": "Web2Figma Pro",
+        "generator": "DOMPicker",
         "version": "1.2.0",
         "schema": 1,
         "url": "https://example.com/about",
@@ -1199,7 +1199,7 @@
       "url": "https://example.com/pricing",
       "title": "Pricing",
       "meta": {
-        "generator": "Web2Figma Pro",
+        "generator": "DOMPicker",
         "version": "1.2.0",
         "schema": 1,
         "url": "https://example.com/pricing",

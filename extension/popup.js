@@ -1,6 +1,6 @@
 'use strict';
 
-/* Web2Figma Pro — popup controller
+/* DOMPicker — popup controller
  * - 注入 content.js 並呼叫 window.__W2F_PRO__.capture(options)
  * - Desktop / Mobile / 全部尺寸：以 chrome.debugger 的 Emulation 暫時模擬視窗寬度（debugger 不能是選用權限，所以是必要權限）
  * - 多頁面：在背景分頁依序開啟站內連結並擷取（需要使用者授權該網站的存取）
@@ -474,7 +474,7 @@ function fileName() {
   const d = new Date();
   const p = (n) => String(n).padStart(2, '0');
   const stamp = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
-  return `web2figma-${host}-${stamp}.json`;
+  return `dompicker-${host}-${stamp}.json`;
 }
 
 function download(json, name) {

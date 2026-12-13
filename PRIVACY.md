@@ -1,8 +1,8 @@
-# Web2Figma Pro 隱私權政策
+# DOMPicker 隱私權政策
 
 最後更新：2026-12-13
 
-Web2Figma Pro 沒有自己的伺服器，不收集使用者資料，也沒有分析或追蹤工具。
+DOMPicker 沒有自己的伺服器，不收集使用者資料，也沒有分析或追蹤工具。
 
 ## 處理哪些資料
 
@@ -38,3 +38,23 @@ Web2Figma Pro 沒有自己的伺服器，不收集使用者資料，也沒有分
 ## 聯絡方式
 
 請在本專案的 GitHub Issues 提出。
+
+---
+
+# DOMPicker Privacy Policy (English)
+
+Last updated: 2026-12-13
+
+DOMPicker has no server of its own. It collects no user data and contains no analytics or tracking.
+
+**Data processed.** When you press Copy or Download, the extension reads the current tab's structure, styles, text and images. The result goes only to your clipboard or to a `.json` file on your computer.
+
+**Network requests.** During capture the extension may re-fetch stylesheets and images from the addresses the page already uses. With multi-page capture on, it opens other pages of the same site in background tabs, using your browser's existing sign-in. The Figma plugin downloads images from the original hosts when you press Import.
+
+**Options that operate the page** (off by default): *Auto-open overlays, tabs and accordions* clicks buttons on the page. *Simulate add to cart* adds products and then removes them. The website may record these actions.
+
+**Local storage.** Your selected options are kept in `localStorage`.
+
+**Permissions.** `activeTab` (access the current tab when you click the icon), `scripting` (run the capture script), `clipboardWrite` (copy the result), `debugger` (temporarily emulate a viewport width when you pick a device size), optional host permissions (asked per site for multi-page capture).
+
+**Contact.** Please open a GitHub Issue in this repository.

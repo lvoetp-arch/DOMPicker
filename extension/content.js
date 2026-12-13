@@ -1,4 +1,4 @@
-/* Web2Figma Pro — content.js (capture engine)
+/* DOMPicker — content.js (capture engine)
  *
  * 由 popup.js 以 chrome.scripting.executeScript 注入。
  * 對外只暴露：window.__W2F_PRO__.capture(options) -> Promise<DesignJSON>
@@ -3335,7 +3335,7 @@
 
     const result = {
       meta: {
-        generator: 'Web2Figma Pro',
+        generator: 'DOMPicker',
         version: VERSION,
         revision: REVISION,
         schema: 1,

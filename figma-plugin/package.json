@@ -1,8 +1,8 @@
 {
-  "name": "web2figma-pro-figma-plugin",
+  "name": "dompicker-figma-plugin",
   "version": "1.5.1-motion.beta.1",
   "private": true,
-  "description": "Imports Web2Figma Pro JSON into Figma",
+  "description": "Imports DOMPicker JSON into Figma",
   "devDependencies": {
     "@figma/plugin-typings": "*"
   }

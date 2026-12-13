@@ -1,5 +1,5 @@
 // 偽元素（::before／::after）擷取測試。只需要 Node 22+ 與本機的 Chrome 或 Edge，不需安裝套件。
-// 用法：node files/web2figma-pro/tests/pseudo.cjs   （可用環境變數 W2F_BROWSER 指定瀏覽器執行檔）
+// 用法：node extension/tests/pseudo.cjs   （可用環境變數 W2F_BROWSER 指定瀏覽器執行檔）
 const { spawn } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path');
 const assert = require('assert');
