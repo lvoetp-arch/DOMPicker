@@ -1,2 +1,0 @@
-PASS S2 signature, root link/device independence, variant geometry, property mock; actual candidates: {"groups":33,"members":206,"categories":{"01 / Buttons":70,"02 / Cards":6,"05 / Links":112,"03 / Navigation":12,"04 / Form Controls":6}}
-PASS responsive button signature, conservative Hug inference, semantic category, multiple shared text properties

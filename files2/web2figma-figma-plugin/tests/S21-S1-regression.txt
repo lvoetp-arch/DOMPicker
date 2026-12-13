@@ -1,1 +1,0 @@
-PASS synthetic + actual JSON; token candidates: {"screens":15,"colors":129,"numbers":43,"textStyleCandidates":59,"colorReferences":1733,"numberReferences":842}

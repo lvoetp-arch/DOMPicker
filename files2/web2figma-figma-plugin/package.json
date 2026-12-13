@@ -1,9 +1,0 @@
-{
-  "name": "web2figma-pro-figma-plugin",
-  "version": "1.5.0",
-  "private": true,
-  "description": "Imports Web2Figma Pro JSON into Figma",
-  "devDependencies": {
-    "@figma/plugin-typings": "*"
-  }
-}
