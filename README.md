@@ -1,4 +1,4 @@
-# Web2Figma Pro
+# DOMPicker
 
 把網頁轉成可編輯、可點擊展示的 Figma 設計稿。分成兩個部分：
 
